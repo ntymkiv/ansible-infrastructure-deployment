@@ -1,0 +1,4 @@
+*/1 * * * * /usr/local/bin/disk_monitor.sh
+*/1 * * * * /usr/local/bin/ram_monitor.sh
+*/5 * * * * /usr/local/bin/log_watcher.sh
+

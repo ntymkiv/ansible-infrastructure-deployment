@@ -1,0 +1,33 @@
+---
+- name: Create directory for custom monitoring build
+  file:
+    path: /opt/monitoring
+    state: directory
+    mode: '0755'
+
+- name: Copy all monitoring source files to remote server
+  copy:
+    src: "{{ item }}"
+    dest: /opt/monitoring/
+    mode: '0755'
+  with_items:
+    - Dockerfile
+    - crontab
+    - scripts
+
+- name: Build custom monitoring Docker image
+  community.docker.docker_image:
+    name: custom_monitoring
+    tag: latest
+    build:
+      path: /opt/monitoring
+    source: build
+
+- name: Start custom monitoring container
+  community.docker.docker_container:
+    name: monitoring_service
+    image: custom_monitoring:latest
+    state: started
+    restart_policy: unless-stopped
+    volumes:
+      - monitoring_logs:/var/log/monitoring

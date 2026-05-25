@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  wordpress:
+    image: wordpress:6.4
+    container_name: wordpress_app
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: 3.75.238.81:3306  # IP-адреса твого db_server з inventory.ini
+      WORDPRESS_DB_USER: wp_user
+      WORDPRESS_DB_PASSWORD: "{{ vault_mysql_password }}"
+      WORDPRESS_DB_NAME: wordpress_db

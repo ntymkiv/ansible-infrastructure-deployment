@@ -1,0 +1,13 @@
+---
+- name: Start PostgreSQL database container
+  community.docker.docker_container:
+    name: db_container
+    image: postgres:15
+    state: started
+    restart_policy: always
+    ports:
+      - "5432:5432"
+    env:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: internship_db

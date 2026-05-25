@@ -1,0 +1,19 @@
+---
+- name: Apply common Docker setup to all hosts
+  hosts: all
+  become: yes
+  roles:
+    - docker
+
+- name: Deploy WordPress and MySQL infrastructure
+  hosts: all
+  become: yes
+  roles:
+    - wordpress
+
+- name: Deploy Nginx Reverse Proxy and Monitoring
+  hosts: web
+  become: yes
+  roles:
+    - nginx
+    - monitoring
